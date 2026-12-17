@@ -50,7 +50,7 @@ func TestTB_Run(t *testing.T) {
 func BenchmarkTB_Run(b *testing.B) {
 	assert.FailsNow(b).
 		Run("test", func(be assert.TB) {
-			for be.TB.(*testing.B).Loop() {
+			for be.B().Loop() {
 				be.Equal(1, 1)
 			}
 		})

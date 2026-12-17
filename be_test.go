@@ -142,3 +142,13 @@ func TestContinues(t *testing.T) {
 			False(m.hasFailedNow)
 	}
 }
+
+func TestTB_T(t *testing.T) {
+	assert.Continues(t).
+		Truthy(assert.TB{TB: assert.FailsNow(t)}.T()).
+		Truthy(assert.TB{TB: new(testing.B)}.B()).
+		Truthy(assert.TB{TB: new(testing.F)}.F()).
+		Panicked(func() { assert.TB{TB: new(testing.B)}.T() }).
+		Panicked(func() { assert.TB{TB: assert.FailsNow(t)}.B() }).
+		Panicked(func() { assert.TB{TB: assert.FailsNow(t)}.F() })
+}

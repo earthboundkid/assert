@@ -1,6 +1,7 @@
 package assert
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -97,4 +98,49 @@ func (be TB) False(value bool) TB {
 		be.fatalf("got: true")
 	}
 	return be
+}
+
+// T returns the [*testing.T] underlying its [testing.TB].
+// It panics if the underlying testing.TB is some other type.
+func (be TB) T() *testing.T {
+	be.Helper()
+	switch tb := be.TB.(type) {
+	// Unwrap
+	case TB:
+		return tb.T()
+	case *testing.T:
+		return tb
+	default:
+		panic(fmt.Sprintf("bad underlying TB type: %T", be.TB))
+	}
+}
+
+// B returns the [*testing.B] underlying its [testing.TB].
+// It panics if the underlying testing.TB is some other type.
+func (be TB) B() *testing.B {
+	be.Helper()
+	switch tb := be.TB.(type) {
+	// Unwrap
+	case TB:
+		return tb.B()
+	case *testing.B:
+		return tb
+	default:
+		panic(fmt.Sprintf("bad underlying TB type: %T", be.TB))
+	}
+}
+
+// F returns the [*testing.F] underlying its [testing.TB].
+// It panics if the underlying testing.TB is some other type.
+func (be TB) F() *testing.F {
+	be.Helper()
+	switch tb := be.TB.(type) {
+	// Unwrap
+	case TB:
+		return tb.F()
+	case *testing.F:
+		return tb
+	default:
+		panic(fmt.Sprintf("bad underlying TB type: %T", be.TB))
+	}
 }
